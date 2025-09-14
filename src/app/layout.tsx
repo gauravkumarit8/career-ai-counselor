@@ -16,7 +16,12 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <ThemeProvider attribute="class" defaultTheme="dark">
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange={false} // Set to false to allow our custom transitions
+        >
           <AuthProvider>
             <TRPCReactProvider>{children}</TRPCReactProvider>
           </AuthProvider>
